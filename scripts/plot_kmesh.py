@@ -1,12 +1,13 @@
 """Γ quasiparticle energies vs k-mesh N (N x N x N) of zinc-blende ZnO (and ZnSe): old parallelepiped Γ model vs
-Wigner-Seitz Γ model (benchmark 0080). Reads results_0080.txt and results_old_parallelepiped.txt (lines of vbmsig.sh)."""
+Wigner-Seitz Γ model. Reads results_this_pull_request.txt and results_parallelepiped_model.txt (lines of gamma_band_edges.sh).
+ZnO all-electron: only the Otus runs (the AUTO_RI basis on Noctua differs, so the clusters do not share a curve)."""
 import math, re, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 
-here = sys.path[0]
+here = sys.path[0] + "/.."
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif"], "font.size": 9,
                      "mathtext.fontset": "stix"})
 
@@ -32,8 +33,9 @@ def read_series(path):
     return data
 
 
-data = read_series(f"{here}/results_old_parallelepiped.txt")
-data.update(read_series(f"{here}/results_0080.txt"))
+data = read_series(f"{here}/results_parallelepiped_model.txt")
+data.update(read_series(f"{here}/results_this_pull_request.txt"))
+del data["zno_ae_ws_noctua"]
 
 style = {"_pp": dict(ls="--", marker="o", mfc="white", label="parallelepiped (before)"),
          "_ws_noctua": dict(ls="-", marker="^", label="Wigner-Seitz cell (fix), Noctua"),
@@ -66,8 +68,8 @@ for row, sysname in enumerate(systems):
         ax.grid(True, which="major", color="0.85", linewidth=0.5); ax.grid(True, which="minor", color="0.93", linewidth=0.4)
         ax.set_axisbelow(True)
         ax.text(0.02, 0.97, f"({chr(97 + 2 * row + col)}) {title[sysname]}, {lab}", transform=ax.transAxes, va="top")
-        if row == 0 and col == 0:
-            ax.legend(loc="lower right", frameon=True, fancybox=False, edgecolor="black", facecolor="white", framealpha=1)
-fig.tight_layout()
+        if (row, col) == (1, 1):
+            fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=3, frameon=True, fancybox=False, edgecolor="black", facecolor="white", framealpha=1)
+fig.tight_layout(rect=(0, 0, 1, 0.97))
 fig.savefig(f"{here}/fig_gamma_edges_vs_kmesh.pdf")
 print("written", systems)

@@ -25,7 +25,7 @@ The figure shows the VBM and the CBM at Γ against N for the four systems. With 
 
 Largest difference between neighbouring meshes for N = 10, ..., 14 in meV, parallelepiped → Wigner-Seitz: ZnO GTH VBM 18 → 3, CBM 21 → 13, gap 9 → 11 (the GTH gap still converges from below, now monotonically); ZnO all-electron VBM 26 → 6, CBM 11 → 4, gap 14 → 5 (with the Otus run on 11×11×11). ZnSe, all-electron and GTH, with the Wigner-Seitz model: VBM ≤ 2 meV, CBM ≤ 5 meV, gap ≤ 3 meV. The converged values agree within a few meV: the ZnO GTH gap on 14×14×14 is 2.09 eV with the Wigner-Seitz model and 2.10 eV with the parallelepiped model.
 
-ZnO all-electron on 11×11×11 with the Wigner-Seitz model was run on both clusters: the VBM is 4.993 eV on Noctua 2 and 4.977 eV on Otus, a difference of 16 meV (CBM 3 meV). Both runs are in the table and in `runs_this_pull_request/`. ZnO GTH on 6×6×6 gives the same values on both clusters.
+ZnO all-electron on 11×11×11 with the Wigner-Seitz model was also run on Noctua 2 (VBM 4.993 eV against 4.977 eV on Otus). The automatically generated RI basis (AUTO_RI) on Noctua 2 differs from the one on Otus, so panels (a) and (b) of the figure show only the Otus runs, as do the numbers above; the Noctua 2 run is in the table and in `runs_this_pull_request/`. ZnO GTH on 6×6×6 gives the same values on both clusters.
 
 ## Table of all test cases
 
