@@ -1,6 +1,6 @@
 # Γ-point model of periodic RI-RS G₀W₀ in CP2K: parallelepiped vs. Wigner-Seitz cell
 
-This repository contains all inputs, outputs and scripts of the benchmark for the pull request PR_URL (https://github.com/cp2k/cp2k/pulls). It tests the band edges at the Γ point of G₀W₀@PBE with k-points (periodic RI-RS G₀W₀ of CP2K) as a function of the k mesh. Two versions of the Γ-point (q → 0) model of the Coulomb interaction are compared: the model of the current CP2K master, which is integrated over the parallelepiped spanned by the reciprocal lattice vectors, and the model of the pull request, which is integrated over the Wigner-Seitz cell of the reciprocal lattice (the first Brillouin zone).
+This repository contains all inputs, outputs and scripts of the benchmark for the pull request https://github.com/cp2k/cp2k/pull/7104 (https://github.com/cp2k/cp2k/pulls). It tests the band edges at the Γ point of G₀W₀@PBE with k-points (periodic RI-RS G₀W₀ of CP2K) as a function of the k mesh. Two versions of the Γ-point (q → 0) model of the Coulomb interaction are compared: the model of the current CP2K master, which is integrated over the parallelepiped spanned by the reciprocal lattice vectors, and the model of the pull request, which is integrated over the Wigner-Seitz cell of the reciprocal lattice (the first Brillouin zone).
 
 ## Test set
 
