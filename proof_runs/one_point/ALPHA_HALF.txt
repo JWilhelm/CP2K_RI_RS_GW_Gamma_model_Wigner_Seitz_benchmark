@@ -1,0 +1,4 @@
+pull_request_alpha_half: the code of the pull request with one added line after the Gaussian exponent is set in
+reciprocal_lattice_and_gaussian_exponent (src/bandstructure/gw_ri_rs_kp_q0_corr.F):
+      alpha = 0.5_dp*alpha
+Columns of the .log files: HF VBM, HF CBM, G0W0 VBM, G0W0 CBM, G0W0 indirect gap (eV).
